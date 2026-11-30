@@ -8,7 +8,7 @@ architecture micro-services **pilotée par les événements** respectant les pat
 **Event Sourcing** et **CQRS** (Axon Framework + Axon Server), avec Spring Cloud, MySQL,
 Kafka / Kafka Streams, Angular et Keycloak.
 
-📄 Rapport : [`docs/rapport.pdf`](docs/rapport.pdf)
+📄 Le rapport (PDF) est déposé séparément sur Google Classroom.
 
 ## Architecture
 

@@ -26,10 +26,6 @@ services:
     volumes:
       - axon_data:/axonserver/data
       - axon_events:/axonserver/events
-    healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8024/actuator/health || exit 1"]
-      interval: 10s
-      retries: 10
 
   kafka:
     image: apache/kafka:3.8.0
@@ -110,7 +106,7 @@ services:
     depends_on: &business-deps
       config-service: { condition: service_healthy }
       mysql: { condition: service_healthy }
-      axonserver: { condition: service_healthy }
+      axonserver: { condition: service_started }  # le client Axon se reconnecte automatiquement
       kafka: { condition: service_started }
       keycloak: { condition: service_started }
 

@@ -1,0 +1,52 @@
+### Obtenir un jeton (Keycloak, compte admin)
+POST http://localhost:8180/realms/ecom-realm/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=ecom-frontend&username=admin&password=1234
+
+> {% client.global.set("token", response.body.access_token); %}
+
+### Créer un client
+POST http://localhost:8080/customer-service/commands/customers/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Chaimaa", "address": "Mohammedia", "email": "chaimaa@gmail.com", "phone": "0600000000" }
+
+### Lister les clients
+GET http://localhost:8080/customer-service/query/customers
+Authorization: Bearer {{token}}
+
+### Créer une catégorie
+POST http://localhost:8080/inventory-service/commands/categories/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Informatique", "description": "Ordinateurs et accessoires" }
+
+### Créer un produit (remplacer categoryId)
+POST http://localhost:8080/inventory-service/commands/products/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "PC portable", "price": 7500, "quantity": 20, "state": "DISPONIBLE", "categoryId": "<categoryId>" }
+
+### Créer une commande (remplacer customerId et productId)
+POST http://localhost:8080/order-service/commands/orders/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "<customerId>",
+  "deliveryDate": "2026-12-05",
+  "deliveryAddress": "ENSET Mohammedia",
+  "lines": [ { "productId": "<productId>", "quantity": 2, "unitPrice": 7500, "discount": 10 } ]
+}
+
+### Lister les commandes
+GET http://localhost:8080/order-service/query/orders
+Authorization: Bearer {{token}}
+
+### Statistiques temps réel (fenêtres de 5 s)
+GET http://localhost:8080/analytics-service/analytics/stats?seconds=60
+Authorization: Bearer {{token}}

@@ -1,0 +1,9 @@
+.navbar { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: #1f3a5f; color: #fff; flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 18px; }
+nav { display: flex; gap: 16px; flex: 1; flex-wrap: wrap; }
+nav a { color: #cfe0f5; text-decoration: none; padding: 4px 0; }
+nav a.active { color: #fff; border-bottom: 2px solid #fff; }
+.user { display: flex; align-items: center; gap: 8px; }
+.badge { background: #e8a33d; color: #1f3a5f; border-radius: 4px; padding: 1px 6px; font-size: 12px; font-weight: 700; }
+.btn-light { background: transparent; color: #fff; border: 1px solid #cfe0f5; }
+.container { padding: 24px; max-width: 1200px; margin: auto; }

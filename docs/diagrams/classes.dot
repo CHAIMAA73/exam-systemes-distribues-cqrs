@@ -1,0 +1,39 @@
+digraph C {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.5; ranksep=0.6;
+  node [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowhead=none];
+
+  subgraph cluster_c { label="Customer-Service"; color="#1f3a5f"; style=rounded;
+    Customer [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#dbe8fb"><b>Customer</b></td></tr>
+      <tr><td align="left">- id : String<br align="left"/>- name : String<br align="left"/>- address : String<br align="left"/>- email : String<br align="left"/>- phone : String<br align="left"/></td></tr></table>>];
+  }
+  subgraph cluster_i { label="Inventory-Service"; color="#1f3a5f"; style=rounded;
+    Category [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#dbe8fb"><b>Category</b></td></tr>
+      <tr><td align="left">- id : String<br align="left"/>- name : String<br align="left"/>- description : String<br align="left"/></td></tr></table>>];
+    Product [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#dbe8fb"><b>Product</b></td></tr>
+      <tr><td align="left">- id : String<br align="left"/>- name : String<br align="left"/>- price : double<br align="left"/>- quantity : int<br align="left"/>- state : ProductState<br align="left"/></td></tr></table>>];
+    ProductState [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#eeeeee"><i>«enum»</i><br/><b>ProductState</b></td></tr>
+      <tr><td align="left">DISPONIBLE<br align="left"/>RUPTURE<br align="left"/>PRODUCTION<br align="left"/>ABANDON<br align="left"/></td></tr></table>>];
+  }
+  subgraph cluster_o { label="Order-Service"; color="#1f3a5f"; style=rounded;
+    Order [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#dbe8fb"><b>Order</b></td></tr>
+      <tr><td align="left">- id : String<br align="left"/>- customerId : String<br align="left"/>- orderDate : Instant<br align="left"/>- deliveryDate : LocalDate<br align="left"/>- deliveryAddress : String<br align="left"/>- status : OrderStatus<br align="left"/>- total : double<br align="left"/></td></tr></table>>];
+    OrderLine [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#dbe8fb"><b>OrderLine</b></td></tr>
+      <tr><td align="left">- id : String<br align="left"/>- productId : String<br align="left"/>- quantity : int<br align="left"/>- unitPrice : double<br align="left"/>- discount : double<br align="left"/></td></tr></table>>];
+    OrderStatus [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td bgcolor="#eeeeee"><i>«enum»</i><br/><b>OrderStatus</b></td></tr>
+      <tr><td align="left">CREATED<br align="left"/>ACTIVATED<br align="left"/>ABANDONED<br align="left"/>IN_PREPARATION<br align="left"/>SHIPPED<br align="left"/>DELIVERED<br align="left"/></td></tr></table>>];
+  }
+  Category -> Product [taillabel="1", headlabel="*", label=" contient"];
+  Order -> OrderLine [taillabel="1", headlabel="1..*", arrowtail=diamond, dir=back, label=" lignes"];
+  Customer -> Order [taillabel="1", headlabel="*", style=dashed, label=" customerId (référence\n inter-services)"];
+  OrderLine -> Product [taillabel="*", headlabel="1", style=dashed, label=" productId"];
+  Product -> ProductState [style=dotted, arrowhead=vee];
+  Order -> OrderStatus [style=dotted, arrowhead=vee];
+}

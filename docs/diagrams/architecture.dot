@@ -1,0 +1,38 @@
+digraph G {
+  rankdir=LR; compound=true; fontname="Helvetica"; nodesep=0.35; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#ffffff", color="#1f3a5f"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  front [label="Frontend Angular\n(port 4200)", fillcolor="#dbe8fb"];
+  kc [label="Keycloak\nOAuth2 / OIDC\n(port 8180)", fillcolor="#fde9c9"];
+  gw [label="Gateway Service\nSpring Cloud Gateway\n(8080)", fillcolor="#e3f1e3"];
+
+  subgraph cluster_tech { label="Services techniques"; style="dashed"; color="#888888";
+    eureka [label="Discovery Service\nEureka (8761)", fillcolor="#e3f1e3"];
+    config [label="Config Service\n(8888)", fillcolor="#e3f1e3"];
+    repo [label="config-repo", shape=folder, fillcolor="#f5f5f5"];
+  }
+
+  subgraph cluster_cust { label="Customer-Service (8081)"; style="rounded,filled"; fillcolor="#f4f7fc"; color="#1f3a5f";
+    cc [label="Command\n(Aggregate)"]; cq [label="Query\n(Projection)"]; };
+  subgraph cluster_inv { label="Inventory-Service (8082)"; style="rounded,filled"; fillcolor="#f4f7fc"; color="#1f3a5f";
+    ic [label="Command\n(Aggregates)"]; iq [label="Query\n(Projection)"]; };
+  subgraph cluster_ord { label="Order-Service (8083)"; style="rounded,filled"; fillcolor="#f4f7fc"; color="#1f3a5f";
+    oc [label="Command\n(Aggregate + Saga)"]; oq [label="Query\n(Projection)"]; ok [label="Publisher\nAxon -> Kafka"]; };
+
+  axon [label="AXON Server\nEvent Store + Command/Query/Event Bus\n(8024 / 8124)", shape=cylinder, fillcolor="#fbe0e0", height=1.1];
+  kafka [label="Kafka Broker\ntopics: orders-events,\norders-stats", shape=cylinder, fillcolor="#efe2f7"];
+  an [label="Analytics-Service (8084)\nKafka Streams\nfenêtres de 5 s", fillcolor="#efe2f7"];
+  mysql [label="MySQL\ncustomer_db / inventory_db /\norder_db (read models)", shape=cylinder, fillcolor="#fff6cc"];
+
+  front -> kc [label="login (PKCE)"];
+  front -> gw [label="REST + JWT"];
+  gw -> cc [lhead=cluster_cust]; gw -> ic [lhead=cluster_inv]; gw -> oc [lhead=cluster_ord]; gw -> an;
+  gw -> eureka [style=dotted, label="lb://"];
+  config -> repo [style=dotted];
+  cc -> axon; ic -> axon; oc -> axon;
+  axon -> cq; axon -> iq; axon -> oq; axon -> ok;
+  cq -> mysql; iq -> mysql; oq -> mysql;
+  ok -> kafka; kafka -> an;
+  an -> kc [style=dotted, label="JWK"]; 
+}

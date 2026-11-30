@@ -1,0 +1,14 @@
+digraph F {
+  rankdir=LR; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fillcolor="white", fontname="Helvetica", fontsize=10, color="#1f3a5f"];
+  edge [fontname="Helvetica", fontsize=9];
+  client [label="Client REST", fillcolor="#dbe8fb"];
+  cmdc [label="CommandController"]; cg [label="CommandGateway"];
+  agg [label="Aggregate\n@CommandHandler\n@EventSourcingHandler"];
+  es [label="Event Store\n(Axon Server)", shape=cylinder, fillcolor="#fbe0e0"];
+  eh [label="EventHandler\n(Projection)"]; db [label="MySQL\n(read model)", shape=cylinder, fillcolor="#fff6cc"];
+  qh [label="QueryHandler"]; qg [label="QueryGateway"]; qc [label="QueryController"];
+  client -> cmdc [label="POST /commands"]; cmdc -> cg -> agg; agg -> es [label="apply(event)"];
+  es -> eh [label="event bus"]; eh -> db;
+  client -> qc [label="GET /query"]; qc -> qg -> qh; qh -> db;
+}

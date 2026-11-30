@@ -1,0 +1,33 @@
+# Configuration commune à tous les micro-services
+eureka:
+  client:
+    service-url:
+      defaultZone: ${DISCOVERY_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+axon:
+  axonserver:
+    servers: ${AXON_SERVER:localhost:8124}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER:http://localhost:8180/realms/ecom-realm}
+          jwk-set-uri: ${KEYCLOAK_JWK:http://localhost:8180/realms/ecom-realm/protocol/openid-connect/certs}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

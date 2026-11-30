@@ -1,0 +1,12 @@
+server:
+  port: 8084
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9092}
+    streams:
+      application-id: orders-analytics
+      properties:
+        commit.interval.ms: 1000
+app:
+  kafka:
+    orders-topic: orders-events
